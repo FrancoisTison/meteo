@@ -38,7 +38,7 @@ Ajouter la ligne dans le head du fichier html
 // troisieme solution les données definies dans un fichier json
 async function chargerDonnees() {
   try {
-    const response = await fetch("data.json");
+    const response = await fetch("fichiers/data.json");
     if (!response.ok) throw new Error("Erreur HTTP " + response.status);
     const data = await response.json();
     console.log("données chargées :", data);
@@ -49,7 +49,7 @@ async function chargerDonnees() {
         document.getElementById("description").innerText = data.weather[0].description;
         document.getElementById("humidity").innerText = data.main.humidity + "%";
         document.getElementById("wind").innerText = data.wind.speed + " km/h";
-        fichier_icon=data.weather[0].icon + "@2x.png";
+        fichier_icon = "fichiers/" + data.weather[0].icon + "@2x.png";
                
         document.getElementById("icon").src = fichier_icon;
   } catch (erreur) {
